@@ -1,0 +1,738 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+  --gradient: linear-gradient(45deg, #ff3366, #ff6b6b, #4834d4, #686de0);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --border: 1px solid rgba(255, 255, 255, 0.1);
+  --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.navbar body {
+  background: #0a0a0a;
+  min-height: 100vh;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.2rem 5%;
+  backdrop-filter: blur(12px);
+  /* background: var(--glass-bg); */
+  background-color: #0a0a0a;
+  border-bottom: var(--border);
+  z-index: 1000;
+}
+
+.navbar.scrolled {
+  padding: 0.8rem 5%;
+  background: rgba(10, 10, 10, 0.95);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* max-width: 1400px;
+  min-width: 700px;
+  height: 100px;
+
+  margin: 0 auto; */
+
+   width: 100%;
+  padding: 0 5%;
+}
+
+.logo {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient 8s linear infinite;
+  background-size: 300%;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: all 0.3s ease;
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+}
+
+
+/* ...........................................  */
+
+#home-section .image {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  
+}
+#home-section {
+  background-color: #39211a;
+}
+
+
+#home-section .name{
+  position: absolute;
+  top: 30%;  
+  left: 50%; 
+  transform: translate(-50%, -50%);
+  color: white; 
+  font-size: 3rem; 
+  font-weight: bold;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7); 
+}
+#home-section .name2{
+      position: absolute;
+  top: 40%;  
+  left: 50%; 
+  transform: translate(-50%, -50%);
+  color: white; 
+  font-size: 1.5rem; 
+
+}
+#home-section .name3{
+      position: absolute;
+  top: 50%;  /* vertical center */
+  left: 50%; /* horizontal center */
+  transform: translate(-50%, -50%);
+  color: white; /* text color */
+  font-size: 1.5rem; /* adjust size */
+
+}
+.carousel-item{
+  background-color: #282e32
+}
+
+#home-section.carousel-item {
+  margin-bottom: 0;
+}
+
+/* ...................................... part2 */
+
+@import url("https://fonts.googleapis.com/css?family=Muli:400,700&display=swap");
+
+.part2{
+    background-color: #39211a;
+    color: white;
+}
+.part2 p{
+    color: chocolate;
+    font-size: 25px;
+}
+.part2 body {
+  margin: 0;
+  height: calc(100vh - 8em);
+  font-family: "Muli", sans-serif;
+  /* background-color: #f9f9f9; */
+  background-color: #A67B5B;
+  
+}
+
+.part2 h1 {
+  text-align: center;
+  margin: 1.5em;
+}
+
+.part2 img {
+  width: 95%;
+  height: 75%;
+  border-radius: 10%;
+}
+
+.part2 .container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.part2 .items {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  animation: carouselAnimpart2 50s infinite alternate linear;
+}
+
+.part2 .entry {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  width: 300px;
+  height: 500px;
+  background: #fff;
+  /* background: black; */
+  margin: 1em;
+  padding: 0.5em;
+  border-radius: 10px;
+  box-shadow: 4px 4px 5px 0px rgba(0, 0, 0, 0.5);
+}
+
+@media only screen and (max-width: 768px) {
+.part2  .items {
+    animation: carouselAnimpart2 35s infinite alternate linear;
+  }
+  
+  @keyframes carouselAnimpart2 {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(calc(-100% + (2 * 300px)));
+    }
+  }
+}
+
+.entry p {
+  text-align: center;
+  padding: 1em;
+}
+
+.part2 .name {
+  font-weight: bold;
+}
+
+@keyframes carouselAnimpart2 {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(calc(-100% + (5 * 300px)));
+  }
+}
+
+.part2 .container .faders {
+  width: 100%;
+  position: absolute;
+  height: 100%;
+}
+
+.part2 .faders .right,
+.part2 .faders .left {
+  background: linear-gradient(
+    to right,
+    rgba(245, 245, 245, 1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  width: 15%;
+  height: 100%;
+  position: absolute;
+  z-index: 200;
+}
+
+.part2 .right {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgba(245, 245, 245, 1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+.part2{
+    height: 800px;
+    /* background-color: black; */
+}
+#part3 h1{
+ 
+    text-align: center;
+    font-size: 50px;
+    font-weight: 100px;
+}
+#part3{
+    background-color: #4B3832;
+    color: white;
+    /* height: 100vh; */
+    min-height: 100vh;
+    padding: 50px 0;
+}
+/* ............................................part4  */
+
+#part3 h1,
+#part4 .heading {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+
+#part4 {
+  /* background-color: #282e32; */
+  background-color: #4B3832;
+}
+
+#part4 h1{
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  /* font-weight: normal; */
+  font-weight: bolder;
+  font-size: 60px;
+}
+
+@keyframes carouselAnimpart4{
+  0%{
+    transform: translateX(100%) rotatey(0) scale(1.2, 1.2);
+    transform-origin: center center;
+    z-index: 10;
+  }
+  27%{
+    transform: translateX(100%) rotatey(0) scale(1.2, 1.2);
+    transform-origin: center center;
+    z-index: 10;
+  }
+  33.33333%{
+    transform: translateX(0) translateY(0) rotatey(10deg) scale(0.8,1);
+    transform-origin: left center;
+    z-index: 5;
+  }
+  60%{
+    transform: translateX(0) translateY(0) rotatey(10deg) scale(0.8,1);
+    transform-origin: left center;
+    z-index: 5;
+  }
+  66.666666%{
+    transform: translateX(200%) translateY(0) rotatey(-10deg) scale(0.8,1);
+    transform-origin: right center;
+    z-index: 5;
+  }
+  93%{
+    transform: translateX(200%) translateY(0) rotatey(-10deg) scale(0.8,1);
+    transform-origin: right center;
+    z-index: 5;
+  }
+  100%{
+    transform: translateX(100%) rotatey(0) scale(1.2, 1.2);
+    transform-origin: center center;
+    z-index: 10;
+  }
+}
+
+#part4 .carousel__container{
+  width: 100%;
+  max-width: 960px;
+  perspective: 300px;
+  perspective-origin: 50% 60%;
+  min-height: 14em;
+  margin: 3em auto;
+}
+
+#part4 .carousel__item{
+  position: absolute;
+  width: 33%; 
+  padding-bottom: 19%;
+  animation-name: carouselAnimpart4;
+  /* transform: translateX(0) rotatey(50deg); */
+  transform-origin: left center;
+  animation-duration: 12s;
+  animation-iteration-count: infinite;
+}
+
+#part4 .carousel__item:first-child{
+  animation-delay: -4s;
+}
+.carousel__item:last-child{
+  animation-delay: -8s;
+}
+
+#part4 .carousel__image{
+  position: absolute;
+  width: 100%;
+  border-radius: 2px;
+}
+
+/* #part4{
+    background-color: rgba(111, 78, 55, 0.5);
+    height: 100vh;
+}
+
+.part44{
+    background-color: #4B3832;
+} */
+
+#part4 {
+    /* background-color: rgba(111, 78, 55, 0.5); */
+    min-height: 100vh; /* instead of height */
+    padding: 100px 0;  /* add spacing from previous section */
+    position: relative; /* needed for absolute carousel items */
+
+    
+}
+
+
+
+.part44 {
+    background-color: #4B3832;
+    position: relative; /* container for absolute items */
+    min-height: 400px;  /* enough height to contain carousel */
+}
+
+
+/* ........................part5...  */
+
+
+#part5 {
+    font-family: Arial, sans-serif;
+    /* background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%); */
+    background-color: #39211a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 100px 0;
+    min-height: 100vh;
+}
+
+#part5 .header {
+    margin-bottom: 50px;
+}
+
+#part5 .title {
+    font-size: 2.5rem;
+    /* color: #39211a; */
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+#part5 .content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+#part5 .card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    width: 350px;
+    transition: transform 0.6s, background 0.6s;
+    position: relative;
+}
+
+#part5 .card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+#part5 .card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 15px;
+}
+
+#part5 .card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+#part5 .card p {
+    font-size: 1rem;
+    color: #555;
+}
+
+.order-button {
+    background-color: #4B3832;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 15px 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.order-button:hover {
+    background-color: #3a2e28;
+}
+
+
+
+#part5 #card1:hover {
+  animation: rotateCard1 3s infinite;
+}
+#part5 #card2:hover {
+  animation: bounceCard2 3s infinite;
+}
+#part5 #card3:hover {
+  animation: flipCard3 3s infinite;
+}
+#part5 #card4:hover {
+  animation: pulseCard4 3s infinite;
+}
+#card5:hover {
+  animation: slideCard5 3s infinite;
+}
+
+/* Keyframe animations for cards */
+@keyframes rotateCard1 {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes bounceCard2 {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-30px);
+  }
+  60% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes flipCard3 {
+  0% {
+    transform: perspective(1000px) rotateX(0deg);
+  }
+  100% {
+    transform: perspective(1000px) rotateX(360deg);
+  }
+}
+
+@keyframes pulseCard4 {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slideCard5 {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(20px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Global animations */
+body {
+  animation: backgroundShift 10s ease infinite;
+}
+
+@keyframes backgroundShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.title {
+  animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 255)
+  }
+}
+
+
+/* orderbutton  */
+:root {
+  /* --pink: hsl(320, 93%, 63%);
+  --trans-red: hsl(358, 88%, 61%);
+  --yellow: hsl(46, 92%, 55%); */
+
+  --coffee-dark: hsl(25, 32%, 20%);   
+  --coffee-medium: hsl(30, 25%, 40%); 
+  --coffee-light: hsl(35, 35%, 60%);  
+
+}
+
+*,
+*:before,
+*:after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 200ms ease-out;
+}
+
+.order-button body {
+  width: 30vw;
+  height: 10vh;
+  /* background: #dedede; */
+  background: #4B3832;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.order-button button {
+  appearance: none;
+  /* background: transparent; */
+   background-color: #4B3832;
+  border: none;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.order-button {
+  color: #000;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 30px;
+  border-radius: 9999rem;
+  background: white;
+  box-shadow: 0 12px 24px 0 color-mix(in oklab, black, transparent 90%);
+  position: relative;
+  overflow: hidden;
+}
+
+.order-button::before {
+  content: "";
+  border-radius: inherit;
+  /* background: linear-gradient(90deg, var(--pink), var(--trans-red), var(--yellow)); */
+  background: linear-gradient(90deg, var(--coffee-dark), var(--coffee-medium), var(--coffee-light));
+
+  
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+}
+
+.order-button > span {
+  color: transparent;
+  /* background: linear-gradient(90deg, var(--pink), var(--trans-red), var(--yellow)); */
+  background: linear-gradient(90deg, var(--coffee-dark), var(--coffee-medium), var(--coffee-light));
+
+  background-clip: text;
+  -webkit-background-clip: text; /* Safari fix */
+}
+
+.order-button:hover,
+.order-button:focus {
+  box-shadow: 0 0 0 0 color-mix(in oklab, black, transparent 90%);
+  transform: scale(1.2);
+}
+
+.order-button:hover::before,
+.order-button:focus::before {
+  transform: translateX(0);
+}
+
+.order-button:hover > span,
+.order-button:focus > span {
+  color: white;
+}
+
+#part5 h2{
+  font-size: 20px;
+  font-weight: 100px;
+  color: #39211a;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+  
+  /* foooooter............  */
+footer {
+  background-color: #4b2e2b !important; /* deep coffee brown */
+  color: #fff !important; /* white text */
+  width: 100%;
+}
+footer p{
+  font-size: 15px;
+}
+footer a {
+  color: #fff !important; /* make links white */
+  text-decoration: none;  /* optional: remove underline */
+}
+
+footer a:hover {
+  color: #f5d7b5 !important; /* lighter coffee-cream hover color */
+}
+
+/* ..............  */
+
+#time .image {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  
+}
+#time .name{
+  position: absolute;
+  top: 40%;  
+  left: 50%; 
+  transform: translate(-50%, -50%);
+  color: white; 
+  font-size: 3rem; 
+  font-weight: bold;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7); /* for readability */
+}
+#time .name2{
+      position: absolute;
+  top: 60%;  /* vertical center */
+  left: 50%; /* horizontal center */
+  transform: translate(-50%, -50%);
+  color: white; /* text color */
+  font-size: 2.1rem; /* adjust size */
+  font-weight: 100px;
+
+}
+
+#time {
+  display: flex;
+}
+
+#time .image {
+
+  flex: 1; /* equal width for both */
+  position: relative; /* so your text can be positioned over the image */
+}
+
+#time img {
+  display: block;
+  width: 100%;
+  /* height: auto; */
+  height: 700px;
+}
